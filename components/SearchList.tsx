@@ -14,12 +14,18 @@ export default function SearchList({ trails }: { trails: Trail[] }) {
       <input
         className="search"
         placeholder="Search by trail name"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
       />
       {/* TODO (Task 2): connect the input to the query state, and show No trails found when nothing matches. */}
       <div className="grid">
-        {visible.map((t) => (
-          <TrailCard key={t.slug} trail={t} />
-        ))}
+        {visible.length === 0 ? (
+          <p>No trails found.</p>
+        ) : (
+          visible.map((t) => (
+            <TrailCard key={t.slug} trail={t} />
+          ))
+        )}
       </div>
     </div>
   );
